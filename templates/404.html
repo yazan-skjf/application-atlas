@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Not found · Application Atlas{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div>
+    <h1>Page not found</h1>
+    <a class="text-link" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+  </div>
+</section>
+{% endblock %}
