@@ -26,6 +26,15 @@
         {% if errors and errors.applied_on %}<p class="form-error">{{ errors.applied_on }}</p>{% endif %}
       </div>
       <div>
+        <label for="deadline">Deadline <span class="muted">(optional)</span></label>
+        <input id="deadline" name="deadline" type="date" value="{{ application.deadline if application else '' }}">
+        {% if errors and errors.deadline %}<p class="form-error">{{ errors.deadline }}</p>{% endif %}
+      </div>
+      <div>
+        <label for="resume_version">Resume version <span class="muted">(optional)</span></label>
+        <input id="resume_version" name="resume_version" type="text" maxlength="100" value="{{ application.resume_version if application else '' }}">
+      </div>
+      <div>
         <label for="status">Status</label>
         {% set selected_status = application.status if application else 'Saved' %}
         <select id="status" name="status" required>
@@ -37,10 +46,15 @@
       </div>
     </div>
     <div>
+      <label for="posting_text">Posting text <span class="muted">(optional)</span></label>
+      <textarea id="posting_text" name="posting_text" rows="8" maxlength="20000">{{ application.posting_text if application else '' }}</textarea>
+    </div>
+    <div>
       <label for="notes">Notes <span class="muted">(optional)</span></label>
       <textarea id="notes" name="notes" rows="5" maxlength="2000">{{ application.notes if application else '' }}</textarea>
     </div>
     <div class="form-actions">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
       <button class="button primary" type="submit">Save</button>
       <a class="button secondary" href="{{ url_for('dashboard') }}">Cancel</a>
     </div>
