@@ -2,6 +2,7 @@
 .venv
 *.log
 __pycache__/
+tests
 data/*.json
 *.pdf
 submission
