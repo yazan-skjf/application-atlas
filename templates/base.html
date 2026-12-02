@@ -15,6 +15,7 @@
       {% if current_user %}
         <a href="{{ url_for('dashboard') }}">Dashboard</a>
         <form class="inline-form" action="{{ url_for('logout') }}" method="post">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
           <button class="button-link" type="submit">Log out</button>
         </form>
       {% else %}

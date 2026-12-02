@@ -6,6 +6,7 @@
     <p class="eyebrow">Private</p>
     <h1>Create an account</h1>
     <form method="post">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
       <label for="name">Name</label>
       <input id="name" name="name" type="text" autocomplete="name" required minlength="2" value="{{ form.name if form else '' }}">
       {% if errors and errors.name %}<p class="form-error">{{ errors.name }}</p>{% endif %}
