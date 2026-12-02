@@ -106,6 +106,11 @@ footer { max-width: 1180px; margin: 0 auto; padding: 1.5rem; color: var(--muted)
 .text-link { font-weight: 800; }
 .empty-card { border: 1px dashed #aaa99f; text-align: center; padding: 4rem 1rem; }
 .empty-state { text-align: center; padding: 2rem; }
+.privacy-actions { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.privacy-actions h2 { font-family: Georgia, serif; }
+.privacy-actions form { display: flex; align-items: end; flex-wrap: wrap; gap: .75rem; }
+.privacy-actions label { width: 100%; font-weight: 700; }
+.privacy-actions input { min-height: 44px; border: 1px solid #aaa99f; background: var(--white); padding: .65rem; font: inherit; }
 .form-heading { font-size: 2rem; line-height: 1.2; margin: 0 0 1.25rem; }
 .application-form fieldset { border: 0; padding: 1.5rem 0; margin: 0; border-top: 1px solid var(--line); }
 .application-form legend { font-family: Georgia, serif; font-size: 1.35rem; font-weight: 700; padding-right: 1rem; }
