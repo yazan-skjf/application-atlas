@@ -86,7 +86,8 @@ footer { max-width: 1180px; margin: 0 auto; padding: 1.5rem; color: var(--muted)
 .auth-card .button { margin-top: 1rem; width: 100%; }
 .form-error { color: var(--danger); font-size: .85rem; margin: .1rem 0 .45rem; }
 .global-error { background: #f7e6e3; padding: .7rem; }
-.dashboard, .form-page, .detail-page { max-width: 1180px; margin: 0 auto; padding: 3.5rem 1.5rem; }
+.dashboard, .detail-page { max-width: 1180px; margin: 0 auto; padding: 3.5rem 1.5rem; }
+.form-page { max-width: 760px; margin: 0 auto; padding: 2rem 1.5rem; }
 .page-heading, .detail-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .page-heading h1 { font-size: 3rem; }
 .filters { display: grid; grid-template-columns: 1fr 220px; gap: 1rem; margin: 1.5rem 0; }
@@ -105,8 +106,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 1.5rem; color: var(--muted)
 .text-link { font-weight: 800; }
 .empty-card { border: 1px dashed #aaa99f; text-align: center; padding: 4rem 1rem; }
 .empty-state { text-align: center; padding: 2rem; }
-.back-link { display: inline-block; margin-bottom: 2rem; color: var(--muted); }
-.form-heading h1 { font-size: 3rem; }
+.form-heading { font-size: 2rem; line-height: 1.2; margin: 0 0 1.25rem; }
 .application-form fieldset { border: 0; padding: 1.5rem 0; margin: 0; border-top: 1px solid var(--line); }
 .application-form legend { font-family: Georgia, serif; font-size: 1.35rem; font-weight: 700; padding-right: 1rem; }
 .field-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
@@ -142,7 +142,7 @@ footer { max-width: 1180px; margin: 0 auto; padding: 1.5rem; color: var(--muted)
   .filters, .field-grid, .detail-grid { grid-template-columns: 1fr; }
   .application-row { align-items: flex-start; }
   .page-heading, .detail-heading { align-items: flex-start; }
-  .page-heading h1, .form-heading h1, .detail-heading h1 { font-size: 2.3rem; }
+  .page-heading h1, .detail-heading h1 { font-size: 2.3rem; }
   .detail-card:first-child { grid-row: auto; }
   .row-actions { align-items: flex-end; flex-direction: column; gap: .55rem; }
 }
