@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{% if application %}Edit{% else %}Add{% endif %} application · Application Atlas{% endblock %}
+{% block content %}
+<section class="form-page">
+  <h1 class="form-heading">{% if application %}Edit application{% else %}Add application{% endif %}</h1>
+  <form class="application-form" method="post">
+    <div class="field-grid">
+      <div>
+        <label for="role">Role</label>
+        <input id="role" name="role" type="text" required minlength="2" maxlength="120" value="{{ application.role if application else '' }}">
+        {% if errors and errors.role %}<p class="form-error">{{ errors.role }}</p>{% endif %}
+      </div>
+      <div>
+        <label for="company">Company</label>
+        <input id="company" name="company" type="text" required minlength="2" maxlength="120" value="{{ application.company if application else '' }}">
+        {% if errors and errors.company %}<p class="form-error">{{ errors.company }}</p>{% endif %}
+      </div>
+      <div>
+        <label for="posting_url">Posting URL <span class="muted">(optional)</span></label>
+        <input id="posting_url" name="posting_url" type="url" maxlength="500" value="{{ application.posting_url if application else '' }}">
+        {% if errors and errors.posting_url %}<p class="form-error">{{ errors.posting_url }}</p>{% endif %}
+      </div>
+      <div>
+        <label for="applied_on">Date applied <span class="muted">(optional)</span></label>
+        <input id="applied_on" name="applied_on" type="date" value="{{ application.applied_on if application else '' }}">
+        {% if errors and errors.applied_on %}<p class="form-error">{{ errors.applied_on }}</p>{% endif %}
+      </div>
+      <div>
+        <label for="status">Status</label>
+        {% set selected_status = application.status if application else 'Saved' %}
+        <select id="status" name="status" required>
+          {% for status in ['Saved', 'Applied', 'Interview', 'Offer', 'Rejected'] %}
+            <option value="{{ status }}" {% if selected_status == status %}selected{% endif %}>{{ status }}</option>
+          {% endfor %}
+        </select>
+        {% if errors and errors.status %}<p class="form-error">{{ errors.status }}</p>{% endif %}
+      </div>
+    </div>
+    <div>
+      <label for="notes">Notes <span class="muted">(optional)</span></label>
+      <textarea id="notes" name="notes" rows="5" maxlength="2000">{{ application.notes if application else '' }}</textarea>
+    </div>
+    <div class="form-actions">
+      <button class="button primary" type="submit">Save</button>
+      <a class="button secondary" href="{{ url_for('dashboard') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

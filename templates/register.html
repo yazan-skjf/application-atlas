@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Create account · Application Atlas{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-card">
+    <p class="eyebrow">Private</p>
+    <h1>Create an account</h1>
+    <form method="post">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required minlength="2" value="{{ form.name if form else '' }}">
+      {% if errors and errors.name %}<p class="form-error">{{ errors.name }}</p>{% endif %}
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username" required value="{{ form.email if form else '' }}">
+      {% if errors and errors.email %}<p class="form-error">{{ errors.email }}</p>{% endif %}
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" data-password>
+      {% if errors and errors.password %}<p class="form-error">{{ errors.password }}</p>{% endif %}
+      <label for="confirm_password">Confirm password</label>
+      <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required minlength="8" data-confirm>
+      {% if errors and errors.confirm_password %}<p class="form-error">{{ errors.confirm_password }}</p>{% endif %}
+      <button class="button primary" type="submit">Create account</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
