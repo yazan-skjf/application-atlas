@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ application.role }} · Application Atlas{% endblock %}
+{% block content %}
+<section class="detail-page">
+  <div class="detail-heading">
+    <div>
+      <p class="company">{{ application.company }}</p>
+      <h1>{{ application.role }}</h1>
+      <p class="meta">{{ application.status }}{% if application.applied_on %} · Applied {{ application.applied_on }}{% endif %}</p>
+    </div>
+    <div class="detail-actions">
+      <a class="button secondary" href="{{ url_for('edit_application', application_id=application.id) }}">Edit</a>
+      <a class="button secondary" href="{{ url_for('dashboard') }}">Back</a>
+    </div>
+  </div>
+
+  <div class="detail-grid">
+    <section class="detail-card">
+      <h2>Application</h2>
+      <dl>
+        {% if application.deadline %}
+          <div><dt>Deadline</dt><dd>{{ application.deadline }}</dd></div>
+        {% endif %}
+        {% if application.resume_version %}
+          <div><dt>Resume version</dt><dd>{{ application.resume_version }}</dd></div>
+        {% endif %}
+        {% if application.posting_url %}
+          <div><dt>Posting</dt><dd><a href="{{ application.posting_url }}">{{ application.posting_url }}</a></dd></div>
+        {% endif %}
+      </dl>
+      {% if application.notes %}
+        <h3>Notes</h3>
+        <p class="preserve-lines">{{ application.notes }}</p>
+      {% endif %}
+    </section>
+
+    {% if application.posting_text %}
+      <section class="detail-card">
+        <h2>Saved posting</h2>
+        <div class="preserve-lines">{{ application.posting_text }}</div>
+      </section>
+    {% endif %}
+
+    <section class="detail-card">
+      <h2>Interaction history</h2>
+      {% if application.events %}
+        <ol class="timeline">
+          {% for event in application.events %}
+            <li>
+              <span class="timeline-type">{{ event.type }}</span>
+              <time datetime="{{ event.occurred_on }}">{{ event.occurred_on }}</time>
+              <p class="preserve-lines">{{ event.note }}</p>
+            </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p>No interactions recorded.</p>
+      {% endif %}
+      <form class="event-form" action="{{ url_for('add_application_event', application_id=application.id) }}" method="post">
+        <h3>Log an interaction</h3>
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+        <label for="event-type">Type</label>
+        <select id="event-type" name="type" required>
+          <option value="">Choose one</option>
+          {% for event_type in event_types %}
+            <option value="{{ event_type }}" {% if event_form.type == event_type %}selected{% endif %}>{{ event_type }}</option>
+          {% endfor %}
+        </select>
+        {% if event_errors and event_errors.type %}<p class="form-error">{{ event_errors.type }}</p>{% endif %}
+        <label for="event-date">Date</label>
+        <input id="event-date" name="occurred_on" type="date" required value="{{ event_form.occurred_on or today }}">
+        {% if event_errors and event_errors.occurred_on %}<p class="form-error">{{ event_errors.occurred_on }}</p>{% endif %}
+        <label for="event-note">Details</label>
+        <textarea id="event-note" name="note" rows="3" maxlength="1000" required>{{ event_form.note or '' }}</textarea>
+        {% if event_errors and event_errors.note %}<p class="form-error">{{ event_errors.note }}</p>{% endif %}
+        <button class="button primary" type="submit">Add interaction</button>
+      </form>
+    </section>
+  </div>
+</section>
+{% endblock %}

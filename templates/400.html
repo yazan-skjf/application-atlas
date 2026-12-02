@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Invalid request · Application Atlas{% endblock %}
+{% block content %}
+<section class="empty-state">
+  <h1>Invalid request</h1>
+  <p>Refresh the page and try again.</p>
+  <a class="button secondary" href="{{ url_for('index') }}">Home</a>
+</section>
+{% endblock %}
