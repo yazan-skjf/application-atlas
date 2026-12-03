@@ -258,7 +258,8 @@ def create_app():
                 "application_form.html", application=application, errors=errors
             ), 400
 
-        application.update({
+        application_record = {
+            **application,
             "id": str(uuid4()),
             "user_id": session["user_id"],
             "created_at": iso_now(),
@@ -270,9 +271,9 @@ def create_app():
                 "note": f"Status set to {application['status']}.",
                 "created_at": iso_now(),
             }],
-        })
+        }
         applications = read_json(APPLICATIONS_FILE)
-        applications.append(application)
+        applications.append(application_record)
         write_json(APPLICATIONS_FILE, applications)
         flash("Application saved.")
         return redirect(url_for("dashboard"))
