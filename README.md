@@ -39,7 +39,9 @@ For local HTTP development, leave `COOKIE_SECURE` unset. Set `COOKIE_SECURE=1` o
 
 ## Deploy on Debian with HTTPS
 
-This setup runs one Gunicorn worker behind Caddy. One worker avoids concurrent JSON-file writes; this local-file storage is intended for a small demo, not a multi-worker service. No domain or DNS registration is needed: current Let's Encrypt supports short-lived certificates for public IP addresses, and Caddy renews them automatically. This requires a public IPv4 address and inbound TCP ports 80 and 443 reaching the server. If your ISP uses CGNAT, router port forwarding alone will not make the server reachable.
+This setup runs one Gunicorn worker behind Caddy. One worker avoids concurrent JSON-file writes; this local-file storage is intended for a small demo, not a multi-worker service. No domain or DNS registration is needed: current Let's Encrypt supports short-lived certificates for public IP addresses, and Caddy renews them automatically. This requires a public IPv4 address and router forwarding for external TCP ports 80 and 443. If your ISP uses CGNAT, router port forwarding alone will not make the server reachable.
+
+The supplied Caddyfile listens internally on ports 8080 and 8443 so it does not conflict with services already using ports 80 and 443. Forward external TCP port 80 to server port 8080, and external TCP port 443 to server port 8443. These internal Caddy ports are configured for that NAT mapping; visitors still use the normal `https://<your-public-ip>` URL.
 
 1. Install Python tools and the current stable Caddy release. Caddy 2.10.1 or later is required for IP certificates. These are Caddy's official Debian package-repository commands:
 
@@ -58,7 +60,7 @@ This setup runs one Gunicorn worker behind Caddy. One worker avoids concurrent J
 
    ```sh
    sudo adduser --system --group --home /opt/application-atlas --no-create-home application-atlas
-   sudo git clone https://github.com/yazan-skjf/application-atlas /opt/application-atlas
+   sudo git clone <REPOSITORY_URL> /opt/application-atlas
    sudo python3 -m venv /opt/application-atlas/.venv
    sudo /opt/application-atlas/.venv/bin/pip install -r /opt/application-atlas/requirements.txt
    sudo chown -R root:application-atlas /opt/application-atlas
@@ -83,17 +85,25 @@ This setup runs one Gunicorn worker behind Caddy. One worker avoids concurrent J
    sudo systemctl status application-atlas
    ```
 
-5. Find the server's public IPv4 address from your router's connection status. Replace `PUBLIC_IP_ADDRESS` in `deploy/Caddyfile` with that address, then configure and reload Caddy:
+5. Find the server's public IPv4 address from your router's connection status. Copy the template directly to Caddy's server-only configuration, then replace the placeholder there. Do not put your public IP in the repository's `deploy/Caddyfile`:
 
    ```sh
    sudo cp /opt/application-atlas/deploy/Caddyfile /etc/caddy/Caddyfile
    sudoedit /etc/caddy/Caddyfile
-   sudo systemctl reload caddy
    ```
 
-   Allow inbound TCP ports 80 and 443 in the server firewall and forward those ports from your router to the Debian server's reserved LAN IP. Do not expose port 8000; Gunicorn listens only on localhost. Then open `https://PUBLIC_IP_ADDRESS` using the actual address you configured.
+   In `/etc/caddy/Caddyfile`, replace `PUBLIC_IP_ADDRESS` with the actual address. Then validate the config and start Caddy:
 
-The IP certificate is short-lived (about six days); Caddy renews it automatically while the address remains reachable on ports 80/443. If your public IP changes, update the Caddyfile and reload Caddy. Caddy's automatic IP certificate support is available in version 2.10.1 and later; see [Let's Encrypt's IP certificate announcement](https://letsencrypt.org/2026/01/15/6day-and-ip-general-availability.html) and [Caddy's automatic HTTPS documentation](https://caddyserver.com/docs/automatic-https).
+   ```sh
+   sudo caddy validate --config /etc/caddy/Caddyfile
+   sudo systemctl enable --now caddy
+   ```
+
+   In your router, forward external TCP port 80 to port 8080 on the Debian server's reserved LAN IP, and external TCP port 443 to port 8443 on that same IP. Allow those internal ports through the Debian firewall if one is enabled. Do not expose port 8000; Gunicorn listens only on localhost. Then open `https://<your-public-ip>`.
+
+This first-time command enables and starts Caddy. For later configuration changes, validate the file and run `sudo systemctl reload caddy`. If Caddy fails to start, inspect `sudo systemctl status caddy --no-pager -l` and `sudo journalctl -u caddy -n 50 --no-pager`.
+
+The IP certificate is short-lived (about six days); Caddy renews it automatically while the address remains reachable on ports 80/443. If your public IP changes, update `/etc/caddy/Caddyfile` on the server and reload Caddy. Caddy's automatic IP certificate support is available in version 2.10.1 and later; see [Let's Encrypt's IP certificate announcement](https://letsencrypt.org/2026/01/15/6day-and-ip-general-availability.html) and [Caddy's automatic HTTPS documentation](https://caddyserver.com/docs/automatic-https).
 
 The app stores JSON data in `/var/lib/application-atlas`, owned by its service account and preserved across code updates. Back up this directory separately. Check logs with `sudo journalctl -u application-atlas` and `sudo journalctl -u caddy`. To update, pull/copy the new code into `/opt/application-atlas`, reinstall requirements, and restart the service. Keep `SECRET_KEY` unchanged to preserve existing sessions.
 

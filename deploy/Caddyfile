@@ -1,4 +1,8 @@
-# Replace PUBLIC_IP_ADDRESS with the server's public IPv4 address.
+{
+    http_port 8080
+    https_port 8443
+}
+
 PUBLIC_IP_ADDRESS {
     tls {
         issuer acme {
