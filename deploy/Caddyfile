@@ -1,0 +1,10 @@
+# Replace PUBLIC_IP_ADDRESS with the server's public IPv4 address.
+PUBLIC_IP_ADDRESS {
+    tls {
+        issuer acme {
+            profile shortlived
+        }
+    }
+
+    reverse_proxy 127.0.0.1:8000
+}

@@ -24,8 +24,8 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 # Resolve data files relative to this project so the app works from any terminal location.
 BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR / "data"
-DATA_DIR.mkdir(exist_ok=True)
+DATA_DIR = Path(os.getenv("DATA_DIR") or BASE_DIR / "data").expanduser()
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 USERS_FILE = DATA_DIR / "users.json"
 APPLICATIONS_FILE = DATA_DIR / "applications.json"
 APPLICATION_STATUSES = {"Saved", "Applied", "Interview", "Offer", "Rejected"}

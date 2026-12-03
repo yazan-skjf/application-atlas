@@ -1,0 +1,25 @@
+[Unit]
+Description=Application Atlas Flask application
+After=network.target
+
+[Service]
+Type=simple
+User=application-atlas
+Group=application-atlas
+WorkingDirectory=/opt/application-atlas
+EnvironmentFile=/etc/application-atlas/application-atlas.env
+Environment=DATA_DIR=/var/lib/application-atlas
+Environment=COOKIE_SECURE=1
+StateDirectory=application-atlas
+StateDirectoryMode=0750
+ExecStart=/opt/application-atlas/.venv/bin/gunicorn --workers 1 --bind 127.0.0.1:8000 --access-logfile - --error-logfile - app:app
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
