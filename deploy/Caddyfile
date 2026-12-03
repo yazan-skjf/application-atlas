@@ -1,5 +1,6 @@
 {
     auto_https disable_redirects
+    default_sni PUBLIC_IP_ADDRESS
 }
 
 PUBLIC_IP_ADDRESS {

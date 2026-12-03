@@ -41,7 +41,7 @@ For local HTTP development, leave `COOKIE_SECURE` unset. Set `COOKIE_SECURE=1` o
 
 This setup runs one Gunicorn worker behind Caddy. One worker avoids concurrent JSON-file writes; this local-file storage is intended for a small demo, not a multi-worker service. No domain or DNS registration is needed: current Let's Encrypt supports short-lived certificates for public IP addresses, and Caddy renews them automatically. This requires a public IPv4 address and external TCP port 443 forwarded to the server. If your ISP uses CGNAT, router port forwarding alone will not make the server reachable.
 
-The supplied Caddyfile binds only to the server's LAN IP on port 443, avoiding the existing Tailscale listener on its separate IP. HTTP redirects and the HTTP-01 certificate challenge are disabled, so Pi-hole can keep port 80. TLS-ALPN validation uses port 443.
+The supplied Caddyfile binds only to the server's LAN IP on port 443, avoiding the existing Tailscale listener on its separate IP. It sets the public IP as Caddy's default SNI for clients that do not send SNI when connecting by IP. HTTP redirects and the HTTP-01 certificate challenge are disabled, so Pi-hole can keep port 80. TLS-ALPN validation uses port 443.
 
 1. Install Python tools and the current stable Caddy release. Caddy 2.10.1 or later is required for IP certificates. These are Caddy's official Debian package-repository commands:
 
@@ -92,7 +92,7 @@ The supplied Caddyfile binds only to the server's LAN IP on port 443, avoiding t
    sudoedit /etc/caddy/Caddyfile
    ```
 
-   In `/etc/caddy/Caddyfile`, replace `PUBLIC_IP_ADDRESS` with the public IPv4 address and `LAN_SERVER_IP` with the server's LAN IP (for example, `192.168.1.50`). Then validate the config and start Caddy:
+   In `/etc/caddy/Caddyfile`, replace both occurrences of `PUBLIC_IP_ADDRESS` with the public IPv4 address, and replace `LAN_SERVER_IP` with the server's LAN IP (for example, `192.168.1.50`). Then validate the config and start Caddy:
 
    ```sh
    sudo caddy validate --config /etc/caddy/Caddyfile
